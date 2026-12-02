@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jonconstruction.co.za/sitemap.xml
