@@ -207,9 +207,11 @@ document.querySelectorAll(".area").forEach(function(el){el.textContent = AREA});
 document.getElementById("yr").textContent = new Date().getFullYear();
 document.getElementById("q").addEventListener("submit",function(e){
   e.preventDefault();var f=e.target,b=document.getElementById("sb");b.disabled=true;b.textContent="Sending...";
-  var d=Object.fromEntries(new FormData(f));d._subject="Website enquiry: "+d.job;d._template="table";d._captcha="false";
-  fetch("https://formsubmit.co/ajax/admin@jonconstruction.co.za",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)})
-  .then(function(r){if(!r.ok)throw 0;f.style.display="none";document.getElementById("ok").classList.add("on")})
+  var v=function(id){return document.getElementById(id).value.trim()};
+  if(f._honey.value){return}
+  var p=new URLSearchParams({"entry.484489903":v("n"),"entry.532056238":v("e"),"entry.2101021791":v("t"),"entry.376674255":v("a"),"entry.1661081454":v("s"),"entry.723405688":v("w"),"entry.184133629":v("m")});
+  fetch("https://docs.google.com/forms/d/e/1FAIpQLSeVPg8XQmfALZ04G5vrqXXhsbDTQGZ86WJrATYb-GvNg3CPCw/formResponse",{method:"POST",mode:"no-cors",body:p})
+  .then(function(){f.style.display="none";document.getElementById("ok").classList.add("on")})
   .catch(function(){b.disabled=false;b.textContent="Send enquiry";document.getElementById("err").style.display="block"});
 });
 try{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll(".rv").forEach(function(el){io.observe(el)})}catch(err){document.querySelectorAll(".rv").forEach(function(el){el.classList.add("on")})}
