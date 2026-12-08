@@ -416,6 +416,17 @@
 
     }
 
+    .phone{max-width:260px;margin:0 auto;background:#0a0a0c;border:3px solid #50505a;border-radius:34px;padding:10px}
+    .phone img{width:100%;display:block;border-radius:24px}
+    .demo-ex{text-align:center;font-size:.8rem;color:#888;margin:8px 0 0}
+    .products{max-width:1200px!important;gap:14px!important}
+    .card{width:calc(25% - 11px)!important;min-width:200px}
+    .card-content{padding:12px!important}
+    .card-content h3{font-size:.98rem!important}
+    .card-content ul{font-size:.82rem;padding-left:16px;margin:6px 0}
+    .card-content p{font-size:.88rem;margin:4px 0}
+    @media(max-width:900px){.card{width:calc(33.33% - 10px)!important}}
+    @media(max-width:640px){.card{width:calc(50% - 7px)!important;min-width:0}}
   </style>
 
 </head>
@@ -480,17 +491,14 @@
 
       <div class="demo-screen">
 
-        <div class="panel active" id="p-home"><h3>Home</h3><ul><li>See who owes you money</li><li>Payments received and expenses this month</li><li>Quick links to your jobs</li></ul></div>
-        <div class="panel" id="p-jobs"><h3>Jobs</h3><ul><li>Itemised quotes inside each job</li><li>Turn a quote into a deposit, progress, final or full invoice</li><li>Retention % held and released on the final invoice</li><li>Variations sent as a PDF for the client to approve</li><li>Profit per job</li></ul></div>
-        <div class="panel" id="p-clients"><h3>Clients</h3><ul><li>Your client list and their jobs</li><li>Share quotes and invoices as PDF on WhatsApp or email</li></ul></div>
-        <div class="panel" id="p-expenses"><h3>Expenses</h3><ul><li>Record expenses per job</li><li>Add a photo of the till slip</li><li>See the money left on each job</li></ul></div>
-        <div class="panel" id="p-settings"><h3>Settings</h3><ul><li>Your business details and banking details for invoices</li><li>VAT and tax-invoice checks if you are VAT registered</li><li>Backup and restore to a file you keep</li></ul></div>
+        <div class="phone"><img id="demo-img" src="img/app-home.jpg" alt="Contractor App Home screen"></div>
+        <p class="demo-ex">Example data shown.</p>
 
       </div>
 
       <p class="demo-note">
 
-        Works offline once activated (Ask AI needs internet).<br>
+        Works offline once activated.<br>
 
       </p>
 
@@ -532,7 +540,7 @@
 
         </ul>
 
-        <p>Works offline once activated (Ask AI needs internet).</p>
+        <p>Works offline once activated.</p>
         <div class="btn"><a href="https://qpejesse.gumroad.com/l/jniqtf">Buy on Gumroad – R349</a></div>
 
       </div>
@@ -739,11 +747,12 @@
 
   <script>
     function showTab(tab, btn) {
-      document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
-      document.getElementById('p-'+tab).classList.add('active');
+      document.getElementById('demo-img').src = 'img/app-' + tab + '.jpg';
+      document.getElementById('demo-img').alt = 'Contractor App ' + btn.textContent + ' screen';
       document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
       btn.classList.add('active');
     }
+    ['home','jobs','clients','expenses','settings'].forEach(function(t){var i=new Image();i.src='img/app-'+t+'.jpg';});
   </script>
 
 </body>
