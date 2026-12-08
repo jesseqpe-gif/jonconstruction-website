@@ -10,7 +10,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Grotesk:wght@700&display=swap">
   <style>
     .mark{display:inline-flex;align-items:center;gap:12px;text-decoration:none;margin-bottom:18px}
     .mark b{font-family:Inter,Arial,sans-serif;font-weight:700;font-size:2.4rem;line-height:.9;letter-spacing:-.02em;color:#E67823}
@@ -427,6 +427,11 @@
     .card-content p{font-size:.88rem;margin:4px 0}
     @media(max-width:900px){.card{width:calc(33.33% - 10px)!important}}
     @media(max-width:640px){.card{width:calc(50% - 7px)!important;min-width:0}}
+    header .mark{position:absolute;left:28px;top:22px;margin:0}
+    header{position:relative;padding-top:96px!important}
+    .mark b{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border:3px solid #E67823;border-radius:50%;font-size:1.55rem!important;letter-spacing:0!important}
+    header h1{color:#E67823!important;font-weight:800!important;font-size:3rem!important;font-family:Inter,Arial,sans-serif}
+    @media(max-width:640px){header .mark{left:16px;top:16px}header{padding-top:104px!important}header h1{font-size:2.3rem!important}}
   </style>
 
 </head>
